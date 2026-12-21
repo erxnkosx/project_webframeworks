@@ -4,11 +4,14 @@ import { colors } from "../theme";
 interface FormFieldProps {
   label: string;
   placeholder: string;
+  value: string;
+  onChangeText: (text: string) => void;
   password?: boolean;
+  email?: boolean;
   helperText?: string;
 }
 
-const FormField = ({ label, placeholder, password, helperText }: FormFieldProps) => {
+const FormField = ({ label, placeholder, value, onChangeText, password, email, helperText }: FormFieldProps) => {
   return (
     <View className="mb-5">
       <Text className="mb-2 text-sm font-semibold text-ink">{label}</Text>
@@ -17,6 +20,10 @@ const FormField = ({ label, placeholder, password, helperText }: FormFieldProps)
         placeholder={placeholder}
         placeholderTextColor={colors.inkMuted}
         secureTextEntry={password}
+        keyboardType={email ? "email-address" : "default"}
+        autoCapitalize={email ? "none" : "sentences"}
+        value={value}
+        onChangeText={onChangeText}
       />
       {helperText && <Text className="mt-2 text-xs text-ink-muted">{helperText}</Text>}
     </View>
