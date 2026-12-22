@@ -1,4 +1,5 @@
 import "../global.css";
+import SettingsProvider from "../context/SettingsContext";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useContext } from "react";
@@ -53,8 +54,10 @@ const RootLayout = () => {
   return (
     <AuthProvider>
       <ProfileProvider>
-        <StatusBar style="dark" />
-        <RootNavigator />
+        <SettingsProvider>
+          <StatusBar style="dark" />
+          <RootNavigator />
+        </SettingsProvider>
       </ProfileProvider>
     </AuthProvider>
   );
