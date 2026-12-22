@@ -2,12 +2,13 @@ import "../global.css";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useContext } from "react";
-import { ActivityIndicator, Button, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import AuthProvider, { AuthContext } from "../context/AuthContext";
+import ProfileProvider from "../context/ProfileContext";
 import { colors } from "../theme";
 
 const RootNavigator = () => {
-  const { session, loading, signOut } = useContext(AuthContext);
+  const { session, loading } = useContext(AuthContext);
 
   if (loading) {
     return (
@@ -42,10 +43,7 @@ const RootNavigator = () => {
         />{" "}
       </Stack.Protected>
       <Stack.Protected guard={session !== null}>
-        <Stack.Screen
-          name="index"
-          options={{ title: "Wedstrijden", headerRight: () => ( <Button title="Uitloggen" color={colors.ink} onPress={signOut} />)}}
-        />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
   );
@@ -54,8 +52,10 @@ const RootNavigator = () => {
 const RootLayout = () => {
   return (
     <AuthProvider>
-      <StatusBar style="dark" />
-      <RootNavigator />
+      <ProfileProvider>
+        <StatusBar style="dark" />
+        <RootNavigator />
+      </ProfileProvider>
     </AuthProvider>
   );
 };
