@@ -10,3 +10,25 @@ export interface Group {
   name: string;
   code: string;
 }
+
+export interface Match {
+  id: number;
+  group_id: number;
+  starts_at: string;
+  location: string;
+  hall_reserved: boolean;
+}
+
+export interface Attendance {
+  match_id: number;
+  user_id: string;
+  status: string;
+}
+
+export interface MatchPlayer {
+  match_id: number;
+  user_id: string;
+  team: string | null;
+  goals: number;
+  assists: number;
+}

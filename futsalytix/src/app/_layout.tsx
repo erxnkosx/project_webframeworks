@@ -4,6 +4,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useContext } from "react";
 import { ActivityIndicator, View } from "react-native";
+import DataProvider from "../context/DataContext";
 import AuthProvider, { AuthContext } from "../context/AuthContext";
 import ProfileProvider from "../context/ProfileContext";
 import { colors } from "../theme";
@@ -54,10 +55,12 @@ const RootLayout = () => {
   return (
     <AuthProvider>
       <ProfileProvider>
-        <SettingsProvider>
-          <StatusBar style="dark" />
-          <RootNavigator />
-        </SettingsProvider>
+        <DataProvider>
+          <SettingsProvider>
+            <StatusBar style="dark" />
+            <RootNavigator />
+          </SettingsProvider>
+        </DataProvider>
       </ProfileProvider>
     </AuthProvider>
   );

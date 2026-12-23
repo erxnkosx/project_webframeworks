@@ -1,13 +1,41 @@
-import { Text, View } from "react-native";
+import { useContext } from "react";
+import { FlatList, Text, View } from "react-native";
+import { DataContext } from "../../context/DataContext";
+import MatchCard from "../../components/MatchCard";
+import MatchRow from "../../components/MatchRow";
 import ScreenHeader from "../../components/ScreenHeader";
 
 const Matches = () => {
+  const { matches, players, loading, error, reload, myAttendance, attendingCount, setAttendance, teamScore } = useContext(DataContext);
+  const nextMatch = matches.find((match) => new Date(match.starts_at) > new Date());
+  const playedMatches = matches.filter((match) => new Date(match.starts_at) <= new Date()).reverse();
+  
   return (
     <View className="flex-1 bg-surface-screen">
       <ScreenHeader title="Wedstrijden" />
-      <View className="flex-1 items-center justify-center px-5">
-        <Text className="text-center text-base text-ink">wedstrijden</Text>
-      </View>
+      {error && <Text className="px-5 pt-4 text-center text-sm text-red-600">{error}</Text>}
+      {nextMatch && (
+        <View className="px-5 pt-3">
+          <MatchCard
+            match={nextMatch}
+            attendingCount={attendingCount(nextMatch.id)}
+            playerCount={players.length}
+            myAttendance={myAttendance(nextMatch.id)}
+            onAttend={(status) => setAttendance(nextMatch.id, status)}
+          />
+        </View>
+      )}
+
+      <FlatList
+        className="flex-1"
+        contentContainerClassName="px-5 py-4"
+        data={playedMatches}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (<MatchRow match={item} limeScore={teamScore(item.id, "lime")} whiteScore={teamScore(item.id, "white")} />)}
+        refreshing={loading}
+        onRefresh={reload}
+        ListEmptyComponent={<Text className="py-4 text-center text-sm text-ink-muted">Nog geen wedstrijden</Text>}
+      />
     </View>
   );
 };
