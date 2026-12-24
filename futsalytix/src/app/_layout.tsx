@@ -1,12 +1,12 @@
-import "../global.css";
-import SettingsProvider from "../context/SettingsContext";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useContext } from "react";
 import { ActivityIndicator, View } from "react-native";
-import DataProvider from "../context/DataContext";
 import AuthProvider, { AuthContext } from "../context/AuthContext";
+import DataProvider from "../context/DataContext";
 import ProfileProvider from "../context/ProfileContext";
+import SettingsProvider from "../context/SettingsContext";
+import "../global.css";
 import { colors } from "../theme";
 
 const RootNavigator = () => {
@@ -46,6 +46,8 @@ const RootNavigator = () => {
       </Stack.Protected>
       <Stack.Protected guard={session !== null}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="matches/[id]" options={{ title: "Wedstrijddetail" }} />
+        <Stack.Screen name="calender-denied" options={{ presentation: "transparentModal", animation: "fade", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
       </Stack.Protected>
     </Stack>
   );
