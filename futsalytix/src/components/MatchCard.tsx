@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 import type { Match } from "../types";
 import { colors } from "../theme";
+import PrimaryButton from "./PrimaryButton";
 
 interface MatchCardProps {
   match: Match;
@@ -9,9 +10,12 @@ interface MatchCardProps {
   playerCount: number;
   myAttendance: string | null;
   onAttend: (status: string) => void;
+  isAdmin: boolean;
+  onTeams: () => void;
+  onReserve: () => void;
 }
 
-const MatchCard = ({ match, attendingCount, playerCount, myAttendance, onAttend }: MatchCardProps) => {
+const MatchCard = ({ match, attendingCount, playerCount, myAttendance, onAttend, isAdmin, onTeams, onReserve }: MatchCardProps) => {
   const startsAt = new Date(match.starts_at);
   const date = startsAt.toLocaleDateString("nl-BE", { weekday: "long", day: "numeric", month: "long" });
   const time = startsAt.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" });
@@ -44,6 +48,22 @@ const MatchCard = ({ match, attendingCount, playerCount, myAttendance, onAttend 
           <Text className={`text-sm font-bold ${myAttendance === "out" ? "text-ink" : "text-surface"}`}>Kan niet</Text>
         </Pressable>
       </View>
+
+      {isAdmin && (
+        <View className="mt-3">
+          <PrimaryButton title="Teams verdelen" onPress={onTeams} />
+        </View>
+      )}
+
+      {match.hall_reserved && <Text className="mt-4 text-xs text-ink-subtle">De zaal is gereserveerd door de admin</Text>}
+      {!match.hall_reserved && isAdmin && (
+        <View className="mt-4 flex-row items-center justify-between">
+          <Text className="text-xs text-ink-subtle">Zaal nog niet gereserveerd</Text>
+          <Pressable onPress={onReserve}>
+            <Text className="text-xs font-bold text-lime">Zaal reserveren →</Text>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 };

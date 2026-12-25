@@ -14,6 +14,12 @@ interface IDataContext {
   attendingCount: (matchId: number) => number;
   setAttendance: (matchId: number, status: string) => Promise<void>;
   teamScore: (matchId: number, team: string) => number;
+  attendees: (matchId: number) => string[];
+  addMatch: (startsAt: Date, location: string) => Promise<string | null>;
+  deleteMatch: (matchId: number) => Promise<string | null>;
+  setHallReserved: (matchId: number, reserved: boolean) => Promise<string | null>;
+  saveTeams: (matchId: number, lime: string[], white: string[]) => Promise<string | null>;
+  updateStats: (matchId: number, playerId: string, goals: number, assists: number) => Promise<string | null>;
 }
 
 export const DataContext = createContext<IDataContext>({
@@ -27,6 +33,12 @@ export const DataContext = createContext<IDataContext>({
   attendingCount: () => 0,
   setAttendance: async () => {},
   teamScore: () => 0,
+  attendees: () => [],
+  addMatch: async () => null,
+  deleteMatch: async () => null,
+  setHallReserved: async () => null,
+  saveTeams: async () => null,
+  updateStats: async () => null,
 });
 
 const DataProvider = ({ children }: { children: ReactNode }) => {
@@ -121,6 +133,74 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       .reduce((total, item) => total + item.goals, 0);
   };
 
+  const attendees = (matchId: number) => {
+    return attendances.filter((item) => item.match_id === matchId && item.status === "in").map((item) => item.user_id);
+  };
+
+  const addMatch = async (startsAt: Date, location: string) => {
+    const groupId = players.find((player) => player.id === userId)?.group_id;
+    if (!groupId) return "Je groep werd niet gevonden.";
+
+    const { error } = await supabase.from("matches").insert({ group_id: groupId, starts_at: startsAt.toISOString(), location: location });
+    if (error) return error.message;
+
+    reload();
+    return null;
+  };
+
+  const deleteMatch = async (matchId: number) => {
+    const { error } = await supabase.from("matches").delete().eq("id", matchId);
+    if (error) return error.message;
+
+    reload();
+    return null;
+  };
+
+  const setHallReserved = async (matchId: number, reserved: boolean) => {
+    const { error } = await supabase.from("matches").update({ hall_reserved: reserved }).eq("id", matchId);
+    if (error) return error.message;
+
+    reload();
+    return null;
+  };
+
+  const saveTeams = async (matchId: number, lime: string[], white: string[]) => {
+    const deleteResult = await supabase.from("match_players").delete().eq("match_id", matchId);
+    if (deleteResult.error) return deleteResult.error.message;
+
+    const rows = [
+      ...lime.map((id) => ({ match_id: matchId, user_id: id, team: "lime" })),
+      ...white.map((id) => ({ match_id: matchId, user_id: id, team: "white" })),
+    ];
+    const insertResult = await supabase.from("match_players").insert(rows);
+    if (insertResult.error) {
+      reload();
+      return insertResult.error.message;
+    }
+
+    reload();
+    return null;
+  };
+
+  const updateStats = async (matchId: number, playerId: string, goals: number, assists: number) => {
+    setMatchPlayers((matchPlayers) =>
+      matchPlayers.map((item) =>
+        item.match_id === matchId && item.user_id === playerId ? { ...item, goals: goals, assists: assists } : item,
+      ),
+    );
+
+    const { error } = await supabase
+      .from("match_players")
+      .update({ goals: goals, assists: assists })
+      .eq("match_id", matchId)
+      .eq("user_id", playerId);
+    if (error) {
+      reload();
+      return error.message;
+    }
+    return null;
+  };
+
   return (
     <DataContext.Provider
       value={{
@@ -134,6 +214,12 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
         attendingCount: attendingCount,
         setAttendance: setAttendance,
         teamScore: teamScore,
+        attendees: attendees,
+        addMatch: addMatch,
+        deleteMatch: deleteMatch,
+        setHallReserved: setHallReserved,
+        saveTeams: saveTeams,
+        updateStats: updateStats,
       }}
     >
       {children}

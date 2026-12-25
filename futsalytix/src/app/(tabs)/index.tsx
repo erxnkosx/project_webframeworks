@@ -1,20 +1,27 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { DataContext } from "../../context/DataContext";
+import { ProfileContext } from "../../context/ProfileContext";
 import MatchCard from "../../components/MatchCard";
 import MatchRow from "../../components/MatchRow";
 import ScreenHeader from "../../components/ScreenHeader";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 
 const Matches = () => {
-  const { matches, players, loading, error, reload, myAttendance, attendingCount, setAttendance, teamScore } = useContext(DataContext);
+  const { matches, players, loading, error, reload, myAttendance, attendingCount, setAttendance, teamScore, setHallReserved } = useContext(DataContext);
+  const { profile } = useContext(ProfileContext);
+  const [hallError, setHallError] = useState<string | null>(null);
+  const isAdmin = profile?.role === "admin";
   const nextMatch = matches.find((match) => new Date(match.starts_at) > new Date());
   const playedMatches = matches.filter((match) => new Date(match.starts_at) <= new Date()).reverse();
+
+  const onReserve = async (matchId: number) => { setHallError(await setHallReserved(matchId, true))};
   
   return (
     <View className="flex-1 bg-surface-screen">
-      <ScreenHeader title="Wedstrijden" />
+      <ScreenHeader title="Wedstrijden" onAdd={isAdmin ? () => router.push("/matches/new") : undefined} />
       {error && <Text className="px-5 pt-4 text-center text-sm text-red-600">{error}</Text>}
+      {hallError && <Text className="px-5 pt-4 text-center text-sm text-red-600">{hallError}</Text>}
       {nextMatch && (
         <View className="px-5 pt-3">
           <MatchCard
@@ -23,6 +30,9 @@ const Matches = () => {
             playerCount={players.length}
             myAttendance={myAttendance(nextMatch.id)}
             onAttend={(status) => setAttendance(nextMatch.id, status)}
+            isAdmin={isAdmin}
+            onTeams={() => router.push(`/matches/teams/${nextMatch.id}`)}
+            onReserve={() => onReserve(nextMatch.id)}
           />
           <Link href={`/matches/${nextMatch.id}`} className="py-3 text-center text-sm font-bold text-ink"> Bekijk wedstrijd › </Link>
         </View>

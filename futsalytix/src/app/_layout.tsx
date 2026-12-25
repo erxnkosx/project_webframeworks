@@ -47,6 +47,8 @@ const RootNavigator = () => {
       <Stack.Protected guard={session !== null}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="matches/[id]" options={{ title: "Wedstrijddetail" }} />
+        <Stack.Screen name="matches/new" options={{ presentation: "modal", title: "Wedstrijd toevoegen", headerTransparent: false }} />
+        <Stack.Screen name="matches/teams/[id]" options={{ title: "Teams verdelen" }} />
         <Stack.Screen name="calender-denied" options={{ presentation: "transparentModal", animation: "fade", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
       </Stack.Protected>
     </Stack>
