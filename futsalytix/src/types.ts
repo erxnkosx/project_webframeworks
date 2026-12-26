@@ -32,3 +32,9 @@ export interface MatchPlayer {
   goals: number;
   assists: number;
 }
+
+export interface PlayerStats {
+  played: number;
+  goals: number;
+  assists: number;
+}

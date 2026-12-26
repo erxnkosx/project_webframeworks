@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 import { AuthContext } from "./AuthContext";
-import type { Attendance, Match, MatchPlayer, Profile } from "../types";
+import type { Attendance, Match, MatchPlayer, PlayerStats, Profile } from "../types";
 
 interface IDataContext {
   matches: Match[];
@@ -14,6 +14,7 @@ interface IDataContext {
   attendingCount: (matchId: number) => number;
   setAttendance: (matchId: number, status: string) => Promise<void>;
   teamScore: (matchId: number, team: string) => number;
+  playerStats: (playerId: string) => PlayerStats;
   attendees: (matchId: number) => string[];
   addMatch: (startsAt: Date, location: string) => Promise<string | null>;
   deleteMatch: (matchId: number) => Promise<string | null>;
@@ -33,6 +34,7 @@ export const DataContext = createContext<IDataContext>({
   attendingCount: () => 0,
   setAttendance: async () => {},
   teamScore: () => 0,
+  playerStats: () => ({ played: 0, goals: 0, assists: 0 }),
   attendees: () => [],
   addMatch: async () => null,
   deleteMatch: async () => null,
@@ -133,6 +135,19 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       .reduce((total, item) => total + item.goals, 0);
   };
 
+  const playerStats = (playerId: string) => {
+    const rows = matchPlayers.filter((item) => {
+      const match = matches.find((match) => match.id === item.match_id);
+      return item.user_id === playerId && match !== undefined && new Date(match.starts_at) <= new Date();
+    });
+
+    return {
+      played: rows.length,
+      goals: rows.reduce((total, item) => total + item.goals, 0),
+      assists: rows.reduce((total, item) => total + item.assists, 0),
+    };
+  };
+
   const attendees = (matchId: number) => {
     return attendances.filter((item) => item.match_id === matchId && item.status === "in").map((item) => item.user_id);
   };
@@ -214,6 +229,7 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
         attendingCount: attendingCount,
         setAttendance: setAttendance,
         teamScore: teamScore,
+        playerStats: playerStats,
         attendees: attendees,
         addMatch: addMatch,
         deleteMatch: deleteMatch,
