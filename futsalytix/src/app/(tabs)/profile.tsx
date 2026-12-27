@@ -1,5 +1,5 @@
 import { useCallback, useContext, useState } from "react";
-import { ActivityIndicator, Linking, Pressable, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Pressable, Switch, Text, View } from "react-native";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -8,6 +8,8 @@ import { ProfileContext } from "../../context/ProfileContext";
 import { SettingsContext } from "../../context/SettingsContext";
 import ScreenHeader from "../../components/ScreenHeader";
 import { colors } from "../../theme";
+import * as LocalAuthentication from "expo-local-authentication";
+import * as SecureStore from "expo-secure-store";
 
 const Profile = () => {
   const { signOut } = useContext(AuthContext);
@@ -33,6 +35,24 @@ const Profile = () => {
     }, []),
   );
 
+  const onFingerprintChange = async (value: boolean) => {
+    if (value) {
+      const hasHardware = await LocalAuthentication.hasHardwareAsync();
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+
+      if (!hasHardware || !isEnrolled) {
+        Alert.alert("Niet beschikbaar", "Je toestel heeft geen vingerafdruk ingesteld.");
+        return;
+      }
+
+      setFingerprintOn(true);
+      Alert.alert("Vingerafdruk aan", "Dit wordt actief na je volgende login met wachtwoord.");
+    } else {
+      setFingerprintOn(false);
+      await SecureStore.deleteItemAsync("email");
+      await SecureStore.deleteItemAsync("password");
+    }
+  };
   return (
     <View className="flex-1 bg-surface-screen">
       <ScreenHeader title="Profiel" />
@@ -111,7 +131,7 @@ const Profile = () => {
             </View>
             <View className="flex-row items-center justify-between border-t border-line py-2">
               <Text className="text-sm font-semibold text-ink">Inloggen met vingerafdruk</Text>
-              <Switch value={fingerprintOn} onValueChange={setFingerprintOn} />
+              <Switch value={fingerprintOn} onValueChange={onFingerprintChange} />
             </View>
             <Pressable className="h-11 justify-center border-t border-line" onPress={signOut}>
               <Text className="text-sm font-semibold text-ink">Uitloggen</Text>

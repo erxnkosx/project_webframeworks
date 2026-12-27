@@ -7,9 +7,12 @@ import FormField from "../components/FormField";
 import FingerprintButton from "../components/FingerprintButton";
 import AuthSwitchLink from "../components/AuthSwitchLink";
 import ScreenFooter from "../components/ScreenFooter";
+import * as SecureStore from "expo-secure-store";
+import { SettingsContext } from "../context/SettingsContext";
 
 const Login = () => {
   const { signIn } = useContext(AuthContext);
+  const { fingerprintOn } = useContext(SettingsContext);
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
@@ -17,7 +20,14 @@ const Login = () => {
 
   const onSignIn = async () => {
     setBusy(true);
-    setError(await signIn(email, password));
+
+    const signInError = await signIn(email, password);
+    if (signInError === null && fingerprintOn) {
+      await SecureStore.setItemAsync("email", email);
+      await SecureStore.setItemAsync("password", password);
+    }
+
+    setError(signInError);
     setBusy(false);
   };
 
@@ -36,8 +46,12 @@ const Login = () => {
 
         {error && <Text className="mb-4 text-center text-sm text-red-600">{error}</Text>}
 
-        <Text className="mb-4 text-center text-sm text-ink-subtle">of</Text>
-        <FingerprintButton onPress={() => router.push("/fingerprint")} />
+        {fingerprintOn && (
+          <View>
+            <Text className="mb-4 text-center text-sm text-ink-subtle">of</Text>
+            <FingerprintButton onPress={() => router.push("/fingerprint")} />
+          </View>
+        )}
 
         <View className="flex-1" />
         <AuthSwitchLink question="Nog geen account?" linkText="Registreren" onPress={() => router.push("/register")} />
