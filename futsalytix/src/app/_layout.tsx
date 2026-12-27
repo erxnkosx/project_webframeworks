@@ -8,6 +8,16 @@ import ProfileProvider from "../context/ProfileContext";
 import SettingsProvider from "../context/SettingsContext";
 import "../global.css";
 import { colors } from "../theme";
+import * as Notifications from "expo-notifications";
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
 
 const RootNavigator = () => {
   const { session, loading } = useContext(AuthContext);

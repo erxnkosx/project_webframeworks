@@ -1,5 +1,8 @@
-import { useContext } from "react";
-import { ActivityIndicator, Pressable, Switch, Text, View } from "react-native";
+import { useCallback, useContext, useState } from "react";
+import { ActivityIndicator, Linking, Pressable, Switch, Text, View } from "react-native";
+import * as Notifications from "expo-notifications";
+import { useFocusEffect } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AuthContext } from "../../context/AuthContext";
 import { ProfileContext } from "../../context/ProfileContext";
 import { SettingsContext } from "../../context/SettingsContext";
@@ -18,6 +21,17 @@ const Profile = () => {
     setReminderTime,
     setFingerprintOn,
   } = useContext(SettingsContext);
+  const [notificationsAllowed, setNotificationsAllowed] = useState<boolean>(true);
+
+  useFocusEffect(
+    useCallback(() => {
+      const checkPermission = async () => {
+        const permission = await Notifications.getPermissionsAsync();
+        setNotificationsAllowed(permission.status === "granted");
+      };
+      checkPermission();
+    }, []),
+  );
 
   return (
     <View className="flex-1 bg-surface-screen">
@@ -41,25 +55,42 @@ const Profile = () => {
             </View>
           </View>
 
-          <View className="rounded-2xl border border-line bg-surface p-4">
+          {!notificationsAllowed && (
+            <View className="flex-row gap-3 rounded-2xl border border-ink/50 bg-lime/30 p-4">
+              <MaterialCommunityIcons name="bell-off-outline" size={22} color={colors.ink} />
+              <View className="flex-1 gap-1">
+                <Text className="text-sm font-bold text-ink">Meldingen staan uit</Text>
+                <Text className="text-xs text-ink-muted">
+                  Je krijgt geen herinnering voor de match. Zet meldingen aan in de instellingen van je telefoon.
+                </Text>
+                <Pressable onPress={() => Linking.openSettings()}>
+                  <Text className="text-xs font-bold text-ink">Naar instellingen →</Text>
+                </Pressable>
+              </View>
+            </View>
+          )}
+
+          <View className={`rounded-2xl border border-line bg-surface p-4 ${notificationsAllowed ? "" : "opacity-40"}`}>
             <View className="flex-row items-center justify-between border-b border-line pb-3">
               <View className="flex-1 gap-1">
                 <Text className="text-sm font-semibold text-ink">Herinnering</Text>
                 <Text className="text-xs text-ink-muted">Ontvang een melding</Text>
               </View>
-              <Switch value={reminderOn} onValueChange={setReminderOn} />
+              <Switch value={reminderOn && notificationsAllowed} onValueChange={setReminderOn} disabled={!notificationsAllowed} />
             </View>
             <Text className="pb-2 pt-3.5 text-xs font-bold text-ink-muted">Moment van herinnering</Text>
             <View className="flex-row rounded-xl bg-surface-field p-1">
               <Pressable
                 className={`h-10 flex-1 items-center justify-center rounded-xl ${reminderTime === "evening" ? "bg-ink" : ""}`}
                 onPress={() => setReminderTime("evening")}
+                disabled={!notificationsAllowed}
               >
                 <Text className={`text-xs font-bold ${reminderTime === "evening" ? "text-surface" : "text-ink-muted"}`}>Avond ervoor</Text>
               </Pressable>
               <Pressable
                 className={`h-10 flex-1 items-center justify-center rounded-xl ${reminderTime === "3hours" ? "bg-ink" : ""}`}
                 onPress={() => setReminderTime("3hours")}
+                disabled={!notificationsAllowed}
               >
                 <Text className={`text-xs font-bold ${reminderTime === "3hours" ? "text-surface" : "text-ink-muted"}`}>3 uur vooraf</Text>
               </Pressable>
