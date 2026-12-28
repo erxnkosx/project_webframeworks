@@ -1,9 +1,9 @@
 import { useContext, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
-import { DataContext } from "../../context/DataContext";
 import PodiumCard from "../../components/PodiumCard";
 import RankRow from "../../components/RankRow";
 import ScreenHeader from "../../components/ScreenHeader";
+import { DataContext } from "../../context/DataContext";
 
 const choices = ["Goals", "Assists", "Gespeeld"];
 
@@ -42,15 +42,31 @@ const Stats = () => {
               className={`h-10 flex-1 items-center justify-center rounded-xl ${choice === item ? "bg-ink" : ""}`}
               onPress={() => setChoice(item)}
             >
-              <Text className={`text-xs font-bold ${choice === item ? "text-surface" : "text-ink-muted"}`}>{item}</Text>
+              <Text
+                className={`text-xs font-bold ${choice === item ? "text-surface" : "text-ink-muted"}`}
+              >
+                {item}
+              </Text>
             </Pressable>
           ))}
         </View>
 
         <View className="mt-4 flex-row items-end gap-2">
-          {second ? <PodiumCard place={2} name={second.name} value={second.value} label={label} /> : <View className="flex-1" />}
-          {first ? <PodiumCard place={1} name={first.name} value={first.value} label={label} /> : <View className="flex-1" />}
-          {third ? <PodiumCard place={3} name={third.name} value={third.value} label={label} /> : <View className="flex-1" />}
+          {second ? (
+            <PodiumCard place={2} name={second.name} value={second.value} label={label} />
+          ) : (
+            <View className="flex-1" />
+          )}
+          {first ? (
+            <PodiumCard place={1} name={first.name} value={first.value} label={label} />
+          ) : (
+            <View className="flex-1" />
+          )}
+          {third ? (
+            <PodiumCard place={3} name={third.name} value={third.value} label={label} />
+          ) : (
+            <View className="flex-1" />
+          )}
         </View>
 
         <Text className="mt-6 text-base font-semibold text-ink">Verder in de ranglijst</Text>
@@ -69,7 +85,9 @@ const Stats = () => {
             percent={highest === 0 ? 0 : (item.value / highest) * 100}
           />
         )}
-        ListEmptyComponent={<Text className="py-4 text-sm text-ink-muted">Nog geen andere spelers</Text>}
+        ListEmptyComponent={
+          <Text className="py-4 text-sm text-ink-muted">Nog geen andere spelers</Text>
+        }
       />
     </View>
   );

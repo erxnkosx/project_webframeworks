@@ -39,10 +39,24 @@ const Login = () => {
     >
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="grow px-5 pt-8">
         <Logo />
-        <Text className="mt-4 mb-8 text-center text-sm text-ink-muted">Log in om je groep te zien</Text>
+        <Text className="mt-4 mb-8 text-center text-sm text-ink-muted">
+          Log in om je groep te zien
+        </Text>
 
-        <FormField label="E-mail" placeholder="naam@voorbeeld.be" value={email} onChangeText={setEmail} email />
-        <FormField label="Wachtwoord" placeholder="Wachtwoord" value={password} onChangeText={setPassword} password />
+        <FormField
+          label="E-mail"
+          placeholder="naam@voorbeeld.be"
+          value={email}
+          onChangeText={setEmail}
+          email
+        />
+        <FormField
+          label="Wachtwoord"
+          placeholder="Wachtwoord"
+          value={password}
+          onChangeText={setPassword}
+          password
+        />
 
         {error && <Text className="mb-4 text-center text-sm text-red-600">{error}</Text>}
 
@@ -54,7 +68,11 @@ const Login = () => {
         )}
 
         <View className="flex-1" />
-        <AuthSwitchLink question="Nog geen account?" linkText="Registreren" onPress={() => router.push("/register")} />
+        <AuthSwitchLink
+          question="Nog geen account?"
+          linkText="Registreren"
+          onPress={() => router.push("/register")}
+        />
       </ScrollView>
 
       <ScreenFooter title="Inloggen" onPress={onSignIn} disabled={busy} />

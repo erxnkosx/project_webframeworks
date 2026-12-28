@@ -6,7 +6,12 @@ interface IAuthContext {
   session: Session | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (name: string, email: string, password: string, groupCode: string) => Promise<string | null>;
+  signUp: (
+    name: string,
+    email: string,
+    password: string,
+    groupCode: string,
+  ) => Promise<string | null>;
   signOut: () => Promise<void>;
 }
 
@@ -43,7 +48,9 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     if (name.trim() === "") return "Vul je naam in.";
 
-    const { data: exists, error: codeError } = await supabase.rpc("group_code_exists", { group_code: code });
+    const { data: exists, error: codeError } = await supabase.rpc("group_code_exists", {
+      group_code: code,
+    });
     if (codeError) return codeError.message;
     if (!exists) return "Deze groepscode bestaat niet.";
 
@@ -62,7 +69,15 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ session: session, loading: loading, signIn: signIn, signUp: signUp, signOut: signOut }}>
+    <AuthContext.Provider
+      value={{
+        session: session,
+        loading: loading,
+        signIn: signIn,
+        signUp: signUp,
+        signOut: signOut,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

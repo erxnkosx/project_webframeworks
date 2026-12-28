@@ -15,7 +15,9 @@ const PlayerRow = ({ name, played, goals, assists }: PlayerRowProps) => {
       </View>
       <View className="flex-1 gap-1">
         <Text className="text-sm font-bold text-ink">{name}</Text>
-        <Text className="text-xs text-ink-muted">{played} gespeeld · {goals} goals · {assists} assists</Text>
+        <Text className="text-xs text-ink-muted">
+          {played} gespeeld · {goals} goals · {assists} assists
+        </Text>
       </View>
       <Text className="px-1 text-2xl text-ink">›</Text>
     </View>

@@ -8,7 +8,10 @@ interface MatchRowProps {
 }
 
 const MatchRow = ({ match, limeScore, whiteScore }: MatchRowProps) => {
-  const date = new Date(match.starts_at).toLocaleDateString("nl-BE", { day: "numeric", month: "short" });
+  const date = new Date(match.starts_at).toLocaleDateString("nl-BE", {
+    day: "numeric",
+    month: "short",
+  });
 
   return (
     <View className="flex-row items-center gap-2 border-b border-line px-3 py-2">

@@ -11,7 +11,15 @@ interface FormFieldProps {
   helperText?: string;
 }
 
-const FormField = ({ label, placeholder, value, onChangeText, password, email, helperText }: FormFieldProps) => {
+const FormField = ({
+  label,
+  placeholder,
+  value,
+  onChangeText,
+  password,
+  email,
+  helperText,
+}: FormFieldProps) => {
   return (
     <View className="mb-5">
       <Text className="mb-2 text-sm font-semibold text-ink">{label}</Text>

@@ -20,7 +20,12 @@ interface IDataContext {
   deleteMatch: (matchId: number) => Promise<string | null>;
   setHallReserved: (matchId: number, reserved: boolean) => Promise<string | null>;
   saveTeams: (matchId: number, lime: string[], white: string[]) => Promise<string | null>;
-  updateStats: (matchId: number, playerId: string, goals: number, assists: number) => Promise<string | null>;
+  updateStats: (
+    matchId: number,
+    playerId: string,
+    goals: number,
+    assists: number,
+  ) => Promise<string | null>;
 }
 
 export const DataContext = createContext<IDataContext>({
@@ -106,7 +111,9 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const myAttendance = (matchId: number) => {
-    const attendance = attendances.find((item) => item.match_id === matchId && item.user_id === userId);
+    const attendance = attendances.find(
+      (item) => item.match_id === matchId && item.user_id === userId,
+    );
     return attendance ? attendance.status : null;
   };
 
@@ -122,7 +129,9 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       { match_id: matchId, user_id: userId, status: status },
     ]);
 
-    const { error } = await supabase.from("attendances").upsert({ match_id: matchId, user_id: userId, status: status });
+    const { error } = await supabase
+      .from("attendances")
+      .upsert({ match_id: matchId, user_id: userId, status: status });
     if (error) {
       setError(error.message);
       reload();
@@ -138,7 +147,9 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   const playerStats = (playerId: string) => {
     const rows = matchPlayers.filter((item) => {
       const match = matches.find((match) => match.id === item.match_id);
-      return item.user_id === playerId && match !== undefined && new Date(match.starts_at) <= new Date();
+      return (
+        item.user_id === playerId && match !== undefined && new Date(match.starts_at) <= new Date()
+      );
     });
 
     return {
@@ -149,14 +160,18 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const attendees = (matchId: number) => {
-    return attendances.filter((item) => item.match_id === matchId && item.status === "in").map((item) => item.user_id);
+    return attendances
+      .filter((item) => item.match_id === matchId && item.status === "in")
+      .map((item) => item.user_id);
   };
 
   const addMatch = async (startsAt: Date, location: string) => {
     const groupId = players.find((player) => player.id === userId)?.group_id;
     if (!groupId) return "Je groep werd niet gevonden.";
 
-    const { error } = await supabase.from("matches").insert({ group_id: groupId, starts_at: startsAt.toISOString(), location: location });
+    const { error } = await supabase
+      .from("matches")
+      .insert({ group_id: groupId, starts_at: startsAt.toISOString(), location: location });
     if (error) return error.message;
 
     reload();
@@ -172,7 +187,10 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const setHallReserved = async (matchId: number, reserved: boolean) => {
-    const { error } = await supabase.from("matches").update({ hall_reserved: reserved }).eq("id", matchId);
+    const { error } = await supabase
+      .from("matches")
+      .update({ hall_reserved: reserved })
+      .eq("id", matchId);
     if (error) return error.message;
 
     reload();
@@ -200,7 +218,9 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   const updateStats = async (matchId: number, playerId: string, goals: number, assists: number) => {
     setMatchPlayers((matchPlayers) =>
       matchPlayers.map((item) =>
-        item.match_id === matchId && item.user_id === playerId ? { ...item, goals: goals, assists: assists } : item,
+        item.match_id === matchId && item.user_id === playerId
+          ? { ...item, goals: goals, assists: assists }
+          : item,
       ),
     );
 

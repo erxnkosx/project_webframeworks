@@ -47,7 +47,11 @@ const ProfileProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const groupResult = await supabase.from("groups").select("*").eq("id", profileResult.data.group_id).single();
+      const groupResult = await supabase
+        .from("groups")
+        .select("*")
+        .eq("id", profileResult.data.group_id)
+        .single();
       if (cancel) return;
       if (groupResult.error) {
         setError(groupResult.error.message);
@@ -66,7 +70,9 @@ const ProfileProvider = ({ children }: { children: ReactNode }) => {
   }, [userId]);
 
   return (
-    <ProfileContext.Provider value={{ profile: profile, group: group, loading: loading, error: error }}>
+    <ProfileContext.Provider
+      value={{ profile: profile, group: group, loading: loading, error: error }}
+    >
       {children}
     </ProfileContext.Provider>
   );

@@ -1,7 +1,7 @@
-import { useContext, useEffect } from "react";
-import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import { NativeTabs } from "expo-router/native-tabs";
+import { useContext, useEffect } from "react";
+import { Platform } from "react-native";
 import { DataContext } from "../../context/DataContext";
 import { SettingsContext } from "../../context/SettingsContext";
 

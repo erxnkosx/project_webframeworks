@@ -1,9 +1,9 @@
+import { router } from "expo-router";
 import { useContext, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text } from "react-native";
-import { router } from "expo-router";
-import { DataContext } from "../../context/DataContext";
 import FormField from "../../components/FormField";
 import ScreenFooter from "../../components/ScreenFooter";
+import { DataContext } from "../../context/DataContext";
 
 const NewMatch = () => {
   const { addMatch } = useContext(DataContext);
@@ -45,7 +45,12 @@ const NewMatch = () => {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="grow px-5 pt-8">
         <FormField label="Datum" placeholder="2027-01-16" value={date} onChangeText={setDate} />
         <FormField label="Uur" placeholder="19:00" value={time} onChangeText={setTime} />
-        <FormField label="Zaal" placeholder="Sporthal Puurs Sint-Amands" value={location} onChangeText={setLocation} />
+        <FormField
+          label="Zaal"
+          placeholder="Sporthal Puurs Sint-Amands"
+          value={location}
+          onChangeText={setLocation}
+        />
 
         {error && <Text className="mb-4 text-center text-sm text-red-600">{error}</Text>}
       </ScrollView>

@@ -19,8 +19,14 @@ const CalenderDenied = () => {
           <MaterialCommunityIcons name="calendar-remove-outline" size={32} color={colors.ink} />
         </View>
 
-        <Text className="mb-3 text-center text-lg font-semibold text-ink">Geen toegang tot je agenda</Text>
-        <Text className="mb-6 text-center text-xs text-ink-muted"> Futsalytix kan de match niet in je agenda zetten. Geef toegang via de instellingen van je telefoon. De match blijft gewoon in de app staan.</Text>
+        <Text className="mb-3 text-center text-lg font-semibold text-ink">
+          Geen toegang tot je agenda
+        </Text>
+        <Text className="mb-6 text-center text-xs text-ink-muted">
+          {" "}
+          Futsalytix kan de match niet in je agenda zetten. Geef toegang via de instellingen van je
+          telefoon. De match blijft gewoon in de app staan.
+        </Text>
 
         <PrimaryButton title="Naar instellingen" onPress={() => Linking.openSettings()} />
         <Pressable

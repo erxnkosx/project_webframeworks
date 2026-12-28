@@ -1,10 +1,10 @@
+import { useLocalSearchParams } from "expo-router";
 import { useContext } from "react";
 import { ScrollView, Text, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
-import { DataContext } from "../../context/DataContext";
-import { ProfileContext } from "../../context/ProfileContext";
 import ResultRow from "../../components/ResultRow";
 import StatBox from "../../components/StatBox";
+import { DataContext } from "../../context/DataContext";
+import { ProfileContext } from "../../context/ProfileContext";
 
 const PlayerDetail = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -26,7 +26,9 @@ const PlayerDetail = () => {
     .map((word) => word[0])
     .join("");
 
-  const playedMatches = matches.filter((match) => new Date(match.starts_at) <= new Date()).reverse();
+  const playedMatches = matches
+    .filter((match) => new Date(match.starts_at) <= new Date())
+    .reverse();
 
   return (
     <ScrollView contentContainerClassName="px-5 py-6">
@@ -43,14 +45,22 @@ const PlayerDetail = () => {
       </View>
 
       <View className="mt-3 flex-row gap-3">
-        <Text className="flex-1 rounded-xl bg-surface-field py-2 text-center text-xs font-semibold text-ink">{goalsPerMatch.toFixed(1)} goals per match</Text>
-        <Text className="flex-1 rounded-xl bg-surface-field py-2 text-center text-xs font-semibold text-ink">{assistsPerMatch.toFixed(1)} assists per match</Text>
+        <Text className="flex-1 rounded-xl bg-surface-field py-2 text-center text-xs font-semibold text-ink">
+          {goalsPerMatch.toFixed(1)} goals per match
+        </Text>
+        <Text className="flex-1 rounded-xl bg-surface-field py-2 text-center text-xs font-semibold text-ink">
+          {assistsPerMatch.toFixed(1)} assists per match
+        </Text>
       </View>
 
       <Text className="mb-3 mt-6 text-lg font-bold text-ink">Recente wedstrijden</Text>
-      {stats.played === 0 && <Text className="text-sm text-ink-muted">Nog geen wedstrijden gespeeld</Text>}
+      {stats.played === 0 && (
+        <Text className="text-sm text-ink-muted">Nog geen wedstrijden gespeeld</Text>
+      )}
       {playedMatches.map((match) => {
-        const row = matchPlayers.find((item) => item.match_id === match.id && item.user_id === player.id);
+        const row = matchPlayers.find(
+          (item) => item.match_id === match.id && item.user_id === player.id,
+        );
         if (!row) return null;
 
         return (

@@ -1,9 +1,9 @@
+import { Link } from "expo-router";
 import { useContext } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
-import { Link } from "expo-router";
-import { DataContext } from "../../context/DataContext";
 import PlayerRow from "../../components/PlayerRow";
 import ScreenHeader from "../../components/ScreenHeader";
+import { DataContext } from "../../context/DataContext";
 
 const Players = () => {
   const { players, playerStats } = useContext(DataContext);
@@ -23,7 +23,12 @@ const Players = () => {
           return (
             <Link href={`/players/${item.id}`} asChild>
               <Pressable>
-                <PlayerRow name={item.name} played={stats.played} goals={stats.goals} assists={stats.assists} />
+                <PlayerRow
+                  name={item.name}
+                  played={stats.played}
+                  goals={stats.goals}
+                  assists={stats.assists}
+                />
               </Pressable>
             </Link>
           );

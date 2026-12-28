@@ -15,7 +15,10 @@ const ScreenHeader = ({ title, onAdd }: ScreenHeaderProps) => {
         <View className="h-[74px] items-center justify-center px-5">
           <Text className="text-lg font-bold text-ink">{title}</Text>
           {onAdd && (
-            <Pressable className="absolute right-5 top-[15px] h-11 w-11 items-center justify-center rounded-xl bg-lime active:bg-lime-dark" onPress={onAdd}>
+            <Pressable
+              className="absolute right-5 top-[15px] h-11 w-11 items-center justify-center rounded-xl bg-lime active:bg-lime-dark"
+              onPress={onAdd}
+            >
               <MaterialCommunityIcons name="plus" size={22} color={colors.ink} />
             </Pressable>
           )}

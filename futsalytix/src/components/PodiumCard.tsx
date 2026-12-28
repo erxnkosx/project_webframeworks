@@ -15,13 +15,21 @@ const PodiumCard = ({ place, name, value, label }: PodiumCardProps) => {
     .join("");
 
   return (
-    <View className={`flex-1 items-center gap-1 rounded-2xl border-2 px-2 ${isFirst ? "border-ink bg-lime py-6" : "border-line bg-surface py-4"}`}>
-      <View className={`h-10 w-10 items-center justify-center rounded-full ${isFirst ? "bg-surface" : "bg-surface-field"}`}>
+    <View
+      className={`flex-1 items-center gap-1 rounded-2xl border-2 px-2 ${isFirst ? "border-ink bg-lime py-6" : "border-line bg-surface py-4"}`}
+    >
+      <View
+        className={`h-10 w-10 items-center justify-center rounded-full ${isFirst ? "bg-surface" : "bg-surface-field"}`}
+      >
         <Text className="text-sm font-bold text-ink">{initials}</Text>
       </View>
-      <Text className="text-xs font-semibold text-ink" numberOfLines={1}>{name}</Text>
+      <Text className="text-xs font-semibold text-ink" numberOfLines={1}>
+        {name}
+      </Text>
       <Text className={`font-bold text-ink ${isFirst ? "text-4xl" : "text-2xl"}`}>{value}</Text>
-      <Text className={`text-xs ${isFirst ? "text-ink" : "text-ink-muted"}`}>#{place} · {label}</Text>
+      <Text className={`text-xs ${isFirst ? "text-ink" : "text-ink-muted"}`}>
+        #{place} · {label}
+      </Text>
     </View>
   );
 };

@@ -70,7 +70,6 @@ const SettingsProvider = ({ children }: { children: ReactNode }) => {
     storeData();
   }, [reminderOn, reminderTime, fingerprintOn, loading]);
 
-
   return (
     <SettingsContext.Provider
       value={{
@@ -83,7 +82,6 @@ const SettingsProvider = ({ children }: { children: ReactNode }) => {
         setFingerprintOn: setFingerprintOn,
       }}
     >
-      
       {children}
     </SettingsContext.Provider>
   );

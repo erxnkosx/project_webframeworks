@@ -30,11 +30,30 @@ const Register = () => {
     >
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="grow px-5 pt-8">
         <Logo />
-        <Text className="mt-4 mb-8 text-center text-sm text-ink-muted">Maak je account aan en sluit aan bij je groep.</Text>
+        <Text className="mt-4 mb-8 text-center text-sm text-ink-muted">
+          Maak je account aan en sluit aan bij je groep.
+        </Text>
 
-        <FormField label="Naam" placeholder="Voornaam en achternaam" value={name} onChangeText={setName} />
-        <FormField label="E-mail" placeholder="naam@voorbeeld.be" value={email} onChangeText={setEmail} email />
-        <FormField label="Wachtwoord" placeholder="Minstens 8 tekens" value={password} onChangeText={setPassword} password />
+        <FormField
+          label="Naam"
+          placeholder="Voornaam en achternaam"
+          value={name}
+          onChangeText={setName}
+        />
+        <FormField
+          label="E-mail"
+          placeholder="naam@voorbeeld.be"
+          value={email}
+          onChangeText={setEmail}
+          email
+        />
+        <FormField
+          label="Wachtwoord"
+          placeholder="Minstens 8 tekens"
+          value={password}
+          onChangeText={setPassword}
+          password
+        />
         <FormField
           label="Groepscode"
           placeholder="Bijv. ZAAL-4821"
@@ -45,13 +64,19 @@ const Register = () => {
 
         <View className="flex-row gap-3 rounded-lg bg-surface-field p-4">
           <Text className="text-sm font-bold text-ink">i</Text>
-          <Text className="flex-1 text-sm leading-5 text-ink">"Na het registreren sta je meteen in de selectie van je groep."</Text>
+          <Text className="flex-1 text-sm leading-5 text-ink">
+            "Na het registreren sta je meteen in de selectie van je groep."
+          </Text>
         </View>
 
         {error && <Text className="mt-4 text-center text-sm text-red-600">{error}</Text>}
 
         <View className="flex-1" />
-        <AuthSwitchLink question="Al een account?" linkText="Inloggen" onPress={() => router.back()} />
+        <AuthSwitchLink
+          question="Al een account?"
+          linkText="Inloggen"
+          onPress={() => router.back()}
+        />
       </ScrollView>
 
       <ScreenFooter title="Account aanmaken" onPress={onSignUp} disabled={bussy} />

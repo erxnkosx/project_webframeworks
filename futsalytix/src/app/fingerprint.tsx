@@ -58,8 +58,12 @@ const Fingerprint = () => {
           <MaterialCommunityIcons name="fingerprint" size={44} color={colors.ink} />
         </View>
 
-        <Text className="mb-4 text-center text-lg font-semibold text-ink">Inloggen met vingerafdruk</Text>
-        <Text className="mb-6 text-center text-xs text-ink-muted">Raak de vingerafdruksensor aan om in te loggen.</Text>
+        <Text className="mb-4 text-center text-lg font-semibold text-ink">
+          Inloggen met vingerafdruk
+        </Text>
+        <Text className="mb-6 text-center text-xs text-ink-muted">
+          Raak de vingerafdruksensor aan om in te loggen.
+        </Text>
 
         <View className="mb-5 h-[42px] flex-row items-center justify-center gap-2 rounded-xl bg-surface-field">
           <View className="h-2 w-2 rounded-full border-2 border-ink" />

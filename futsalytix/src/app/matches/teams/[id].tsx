@@ -1,9 +1,9 @@
+import { router, useLocalSearchParams } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
-import { DataContext } from "../../../context/DataContext";
 import ScreenFooter from "../../../components/ScreenFooter";
 import TeamList from "../../../components/TeamList";
+import { DataContext } from "../../../context/DataContext";
 
 const Teams = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -51,7 +51,9 @@ const Teams = () => {
   return (
     <View className="flex-1">
       <ScrollView contentContainerClassName="px-5 py-6">
-        <Text className="mb-6 text-center text-sm text-ink-muted">{lime.length + white.length} spelers · {lime.length} tegen {white.length}</Text>
+        <Text className="mb-6 text-center text-sm text-ink-muted">
+          {lime.length + white.length} spelers · {lime.length} tegen {white.length}
+        </Text>
 
         {lime.length === 0 ? (
           <Text className="text-center text-sm text-ink-muted">Nog geen spelers aangemeld</Text>
