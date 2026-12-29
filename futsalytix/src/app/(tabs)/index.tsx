@@ -52,12 +52,12 @@ const Matches = () => {
             onTeams={() => router.push(`/matches/teams/${nextMatch.id}`)}
             onReserve={() => onReserve(nextMatch.id)}
           />
-          <Link
-            href={`/matches/${nextMatch.id}`}
-            className="py-3 text-center text-sm font-bold text-ink"
-          >
-            {" "}
-            Bekijk wedstrijd ›{" "}
+          <Link href={`/matches/${nextMatch.id}`} asChild>
+            <Pressable>
+              <View className="mt-3 h-12 items-center justify-center rounded-xl border border-line bg-surface">
+                <Text className="text-sm font-bold text-ink">Bekijk wedstrijd ›</Text>
+              </View>
+            </Pressable>
           </Link>
         </View>
       )}

@@ -1,7 +1,6 @@
 import * as Notifications from "expo-notifications";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useContext, useEffect } from "react";
-import { Platform } from "react-native";
 import { DataContext } from "../../context/DataContext";
 import { SettingsContext } from "../../context/SettingsContext";
 
@@ -18,13 +17,6 @@ const TabLayout = () => {
     let cancelled = false;
 
     const planReminder = async () => {
-      if (Platform.OS === "android") {
-        await Notifications.setNotificationChannelAsync("reminders", {
-          name: "Herinneringen",
-          importance: Notifications.AndroidImportance.HIGH,
-        });
-      }
-
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
       if (existingStatus !== "granted") {
@@ -57,8 +49,7 @@ const TabLayout = () => {
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: remindAt,
-            channelId: "reminders",
+            date: remindAt
           },
         });
       }
